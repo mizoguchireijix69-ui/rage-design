@@ -61,7 +61,7 @@ const works=Array.from({length:25},(_,i)=>["Series "+String(i+1).padStart(2,"0")
 
 const colors=["#d9d6cf","#b9c0b5","#c8b49a","#a9b4bd","#dcdcd8"];
 const $=id=>document.getElementById(id);
-const pic=i=>`<span class="ph" style="background:${colors[i%5]}"><i></i><img src="images/${String(i+1).padStart(2,"0")}.jpg" alt="${works[i][0]}" onerror="this.remove()"></span>`;
+const pic=i=>`<span class="ph" style="background:${colors[i%5]}"><i></i><img loading="lazy" src="images/${String(i+1).padStart(2,"0")}.jpg" alt="${works[i][0]}" onerror="this.remove()"></span>`;
 
 $("hero").innerHTML=[0,1,2].map(i=>`<a href="#s${i}" class="${i?"":"on"}">${pic(i)}</a>`).join("");
 let n=0;
