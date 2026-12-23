@@ -43,6 +43,10 @@ dialog .ph{aspect-ratio:3/2;margin-top:16px}
 dl{display:grid;grid-template-columns:80px 1fr;margin-top:24px;max-width:640px}
 dt{color:var(--sub)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  .hero .ph img,dialog .ph img{object-fit:contain}
+.hero .ph:has(img),dialog .ph:has(img){background:none!important}
+.hero .ph:has(img) i,dialog .ph:has(img) i{display:none}
+dialog .ph{aspect-ratio:auto;height:80vh}
 </style>
 </head>
 <body>
