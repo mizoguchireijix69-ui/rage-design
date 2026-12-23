@@ -70,10 +70,14 @@ function slide(){
  const c=stories[n];
  $("photo").innerHTML=`<a href="#s${n}">${pic(n).replace('loading="lazy" ','')}</a>`;
  $("cap").innerHTML=c[0]+"<small>"+c[1]+"</small>";
- if(!matchMedia("(prefers-reduced-motion:reduce)").matches)[$("photo"),$("cap")].forEach(e=>e.animate([{opacity:0},{opacity:1}],1200));
+ if(!matchMedia("(prefers-reduced-motion:reduce)").matches)[$("photo"),$("cap")].forEach(e=>e.animate([{opacity:0},{opacity:1}],2500));
 }
 slide();
-setInterval(()=>{n=(n+1)%stories.length;slide()},6000);
+setInterval(()=>{
+ const t=matchMedia("(prefers-reduced-motion:reduce)").matches?0:2000;
+ const out=[$("photo"),$("cap")].map(e=>e.animate([{opacity:1},{opacity:0}],{duration:t,fill:"forwards"}));
+ out[0].onfinish=()=>{n=(n+1)%stories.length;slide();out.forEach(a=>a.cancel())};
+},9000);
 
 function show(cat){
  $("grid").innerHTML=works.map((w,i)=>cat=="All"||w[1]==cat?`<a href="#s${i}">${pic(i)}<p>${w[0]}</p></a>`:"").join("");
