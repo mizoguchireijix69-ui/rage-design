@@ -4,46 +4,56 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RAGE DESIGN</title>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;500&family=Zen+Kaku+Gothic+New:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&family=Shippori+Mincho:wght@400&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:#fff;color:#222320;font:300 13px/2.2 Jost,"Zen Kaku Gothic New",sans-serif;letter-spacing:.06em}
+body{background:#f9f9f9;color:#222320;font:400 13px/2 Jost,"Shippori Mincho",serif;letter-spacing:.06em}
 a{color:inherit;text-decoration:none}
-header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:28px 5vw}
-.logo{font-weight:500;font-size:17px;letter-spacing:.16em}
-nav{display:flex;gap:28px}
+.hero{position:relative;height:100vh;height:100svh;min-height:520px}
+.hero>*{position:absolute}
+.cap{top:28px;left:3vw;font-size:15px;line-height:1.8}
+.cap small{display:block;margin-top:10px;font-size:12px}
+.note{top:32px;right:3vw}
+.side{left:2vw;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;letter-spacing:.14em}
+.logo{left:11vw;top:50%;transform:translateY(-50%);font-weight:300;font-size:clamp(28px,3.6vw,72px);line-height:1.25;letter-spacing:.2em}
+.photo{left:32vw;top:50%;transform:translateY(-50%);width:min(37vw,90vh)}
+.photo a{display:block}
+nav{position:fixed;right:3vw;bottom:24px;display:flex;flex-direction:column;z-index:1}
 .ph{display:block;aspect-ratio:1;background:#e4e2dd;overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.story{display:flex;align-items:flex-end;justify-content:center;gap:6vw;padding:8vh 5vw 14vh}
-.story:nth-child(even){flex-direction:row-reverse}
-.story>a{width:min(44vw,78vh)}
-.story div{width:22em}
-h1,h3{font-weight:400;font-size:17px;line-height:2.2;margin-bottom:16px}
-section{padding:80px 8vw 0}
+h3{font-weight:400}
+section{padding:80px 14vw 0 11vw}
 h2{font-weight:300;font-size:22px;margin-bottom:32px}
 .filter{display:flex;flex-wrap:wrap;gap:20px;margin-bottom:32px}
 button{font:inherit;background:none;border:0;border-bottom:1px solid transparent;color:#777a73;cursor:pointer}
 button[aria-pressed=true]{color:#222320;border-color:#222320}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 24px}
+.photo .ph{aspect-ratio:4/3}
 .grid p{margin-top:8px}
 footer{padding:96px 5vw 32px;color:#777a73}
 dialog{width:100%;height:100%;max-width:100%;max-height:100%;border:0;padding:24px 5vw 64px}
 dialog .ph{aspect-ratio:auto;height:75vh;background:none;margin:16px 0 32px}
 dialog .ph img{object-fit:contain}
-@media(max-width:720px){.story,.story:nth-child(even){flex-direction:column;align-items:center;gap:24px}.story>a,.story div{width:100%}.grid{grid-template-columns:repeat(2,1fr);gap:32px 12px}}
+@media(max-width:720px){.logo{left:6vw;top:22%;font-size:30px}.photo{left:6vw;width:88vw;top:52%}.side{display:none}.cap{top:auto;bottom:90px;left:6vw}.note{right:6vw}nav{flex-direction:row;gap:16px;right:0;left:0;bottom:0;justify-content:center;padding:10px;background:#f9f9f9}section{padding:64px 6vw 0}.grid{grid-template-columns:repeat(2,1fr);gap:32px 12px}}
 </style>
 </head>
 <body>
-<header><a class="logo" href="#">RAGE DESIGN</a><nav><a href="#works">Works</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
-<main id="stories"></main>
+<div class="hero">
+<p class="cap" id="cap"></p>
+<p class="note">Furniture design</p>
+<p class="side">暮らしに静かに寄り添う家具</p>
+<h1 class="logo">RAGE<br>DESIGN</h1>
+<div class="photo" id="photo"></div>
+</div>
+<nav><a href="#">Top</a><a href="#works">Works</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 <section id="works"><h2>Works</h2><div class="filter" id="filter"></div><div class="grid" id="grid"></div></section>
 <section id="about"><h2>About</h2><p>RAGE DESIGNは、家具のデザインを手がけています。</p></section>
 <section id="contact"><h2>Contact</h2><p><a href="mailto:info@example.com">info@example.com</a></p></section>
 <footer>© RAGE DESIGN</footer>
 <dialog id="detail"></dialog>
 <script>
-// トップの文章：上から 01.jpg、02.jpg、03.jpg［見出し, 本文］
+// 左上の文章（写真と連動）：上から 01.jpg、02.jpg、03.jpg［見出し, 本文］
 const stories=[
  ["暮らしの時間に、<br>静かに寄り添う家具を。","素材の表情と、使う人の所作から考える。"],
  ["光を受けとめる、<br>木の表情。","02の写真の説明を入れます。"],
@@ -55,7 +65,15 @@ const works=Array.from({length:25},(_,i)=>["Series "+String(i+1).padStart(2,"0")
 
 const $=id=>document.getElementById(id);
 const pic=i=>`<span class="ph"><img loading="lazy" src="images/${String(i+1).padStart(2,"0")}.jpg" alt="${works[i][0]}" onerror="this.remove()"></span>`;
-$("stories").innerHTML=stories.map((s,i)=>`<article class="story"><a href="#s${i}">${pic(i)}</a><div>${i?"<h3>"+s[0]+"</h3>":"<h1>"+s[0]+"</h1>"}<p>${s[1]}</p></div></article>`).join("");
+let n=0;
+function slide(){
+ const c=stories[n];
+ $("photo").innerHTML=`<a href="#s${n}">${pic(n).replace('loading="lazy" ','')}</a>`;
+ $("cap").innerHTML=c[0]+"<small>"+c[1]+"</small>";
+ if(!matchMedia("(prefers-reduced-motion:reduce)").matches)[$("photo"),$("cap")].forEach(e=>e.animate([{opacity:0},{opacity:1}],1200));
+}
+slide();
+setInterval(()=>{n=(n+1)%stories.length;slide()},6000);
 
 function show(cat){
  $("grid").innerHTML=works.map((w,i)=>cat=="All"||w[1]==cat?`<a href="#s${i}">${pic(i)}<p>${w[0]}</p></a>`:"").join("");
