@@ -52,6 +52,12 @@ dialog .ph{aspect-ratio:auto;height:80vh}
 .intro p{margin-top:32px;color:var(--sub);line-height:2.4}
 .intro .hero{margin:0}
 .hero .ph img{object-position:right center}
+  .intro{align-items:end}
+.intro>div:first-child{justify-self:end}
+.intro h1{font-size:clamp(17px,1.2vw,24px);white-space:pre-line}
+.intro p{margin-top:16px;font-size:13px;white-space:pre-line}
+.hero .ph img{object-position:right bottom}
+@media(max-width:720px){.intro>div:first-child{justify-self:start}.hero .ph img{object-position:center}}
 @media(max-width:720px){.intro{grid-template-columns:1fr;padding:0 6vw}.hero .ph img{object-position:center}}</style>
 </head>
 <body>
@@ -99,6 +105,24 @@ function route(){
 }
 d.onclose=()=>{if(/^#s\d/.test(location.hash))location.hash="works"};
 addEventListener("hashchange",route);route();
+</script>
+  <script>
+// 上から順に 01.jpg、02.jpg、03.jpg の文章（\n は改行）
+const captions=[
+  ["暮らしの時間に、\n静かに寄り添う家具を。","素材の表情と、使う人の所作から考える。"],
+  ["光を受けとめる、\n木の表情。","02の写真の説明を入れます。"],
+  ["しまうことも、\n飾ることも。","03の写真の説明を入れます。"]
+];
+const slides=[...document.querySelectorAll("#hero a")];
+const title=document.querySelector(".intro h1"),text=document.querySelector(".intro p");
+function caption(){
+  const i=slides.findIndex(a=>a.classList.contains("on"));
+  title.textContent=captions[i][0];
+  text.textContent=captions[i][1];
+  title.parentElement.animate([{opacity:0},{opacity:1}],1400);
+}
+new MutationObserver(caption).observe(document.getElementById("hero"),{subtree:true,attributeFilter:["class"]});
+caption();
 </script>
 </body>
 </html>
