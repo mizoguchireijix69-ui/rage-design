@@ -47,11 +47,22 @@ dt{color:var(--sub)}
 .hero .ph:has(img),dialog .ph:has(img){background:none!important}
 .hero .ph:has(img) i,dialog .ph:has(img) i{display:none}
 dialog .ph{aspect-ratio:auto;height:80vh}
-</style>
+.intro{display:grid;grid-template-columns:2fr 3fr;gap:4vw;align-items:center;padding:0 8vw}
+.intro h1{font-weight:300;font-size:clamp(22px,2.2vw,40px);line-height:2;letter-spacing:.08em}
+.intro p{margin-top:32px;color:var(--sub);line-height:2.4}
+.intro .hero{margin:0}
+.hero .ph img{object-position:right center}
+@media(max-width:720px){.intro{grid-template-columns:1fr;padding:0 6vw}.hero .ph img{object-position:center}}</style>
 </head>
 <body>
 <header><a class="logo" href="#">RAGE DESIGN</a><nav><a href="#works">Works</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
-<div class="hero" id="hero"></div>
+<div class="intro">
+  <div>
+    <h1>暮らしの時間に、<br>静かに寄り添う家具を。</h1>
+    <p>素材の表情と、使う人の所作から考える。<br>RAGE DESIGNの家具デザイン。</p>
+  </div>
+  <div class="hero" id="hero"></div>
+</div>
 <section id="works"><h2>Works</h2><div class="filter" id="filter"></div><div class="grid" id="grid"></div></section>
 <section id="about" class="about"><h2>About</h2><p>RAGE DESIGNは、家具のデザインを手がけています。（ここに考え方や経歴を書きます）</p></section>
 <section id="contact" class="about"><h2>Contact</h2><p>制作のご相談はメールでお寄せください。<br><a href="mailto:info@example.com">info@example.com</a></p></section>
