@@ -76,6 +76,22 @@ const stories=[
 // 作品一覧［シリーズ名, 分類］
 const C=["Chair","Table","Storage","Others"];
 const works=Array.from({length:25},(_,i)=>["Series "+String(i+1).padStart(2,"0"),C[i%4]]);
+ [
+  ["VORD/ヴォルド","Table"],   // 01
+  ["SAYA/サヤ","Table"],              // 02
+  ["SAYA/サヤ","Storage"]        // 03
+  ["KUKKIA/クッキア","Others"]        // 04
+  ["LOA/ロア","Others"]        // 05
+  ["ID/アイディー","storage"]        // 06
+  ["DUCK/ダック","chair"]        // 07
+  ["SAYA/サヤ","chair"]        // 08
+  ["SAYA/サヤ","Others"]        // 09
+  ["SAYA/サヤ","storage"]        // 10
+  ["UD/ユーディー","storage"]        // 11
+  ["SHELNA/シェルナ","storage"]        // 12
+  ["ALTINA/アルティナ","storage"]        // 13
+  ["BOGGY/ボギー","chair"]        // 14
+].forEach((w,i)=>works[i]=w);
 
 const $=id=>document.getElementById(id);
 const pic=i=>`<span class="ph"><img loading="lazy" src="images/${String(i+1).padStart(2,"0")}.jpg" alt="${works[i][0]}" onerror="this.remove()"></span>`;
