@@ -104,6 +104,11 @@ function slide(){
 }
 slide();
 $("photo").innerHTML='<video src="images/top.mp4" poster="images/01.jpg" autoplay muted loop playsinline></video>';
+ const v=$("photo").querySelector("video");
+v.muted=true;
+const play=()=>v.play().catch(()=>{});
+play();
+document.addEventListener("touchstart",play,{once:true});
 
 function show(cat){
  $("grid").innerHTML=works.map((w,i)=>cat=="All"||w[1]==cat?`<a href="#s${i}">${pic(i)}<p>${w[0]}</p></a>`:"").join("");
