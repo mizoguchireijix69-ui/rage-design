@@ -77,20 +77,20 @@ const stories=[
 const C=["Chair","Table","Storage","Others"];
 const works=Array.from({length:25},(_,i)=>["Series "+String(i+1).padStart(2,"0"),C[i%4]]);
 [
-  ["VORD/ヴォルド","Table"],        // 01
-  ["SAYA/サヤ","Table"],            // 02
-  ["SAYA/サヤ","Storage"],          // 03
-  ["KUKKIA/クッキア","Others"],     // 04
-  ["LOA/ロア","Others"],            // 05
-  ["ID/アイディー","Storage"],      // 06
-  ["DUCK/ダック","Chair"],          // 07
-  ["SAYA/サヤ","Chair"],            // 08
-  ["SAYA/サヤ","Others"],           // 09
-  ["SAYA/サヤ","Storage"],          // 10
-  ["UD/ユーディー","Storage"],      // 11
-  ["SHELNA/シェルナ","Storage"],    // 12
-  ["ALTINA/アルティナ","Storage"],  // 13
-  ["BOGGY/ボギー","Chair"]          // 14
+  ["VORD/table","Table"],        // 01
+  ["SAYA/table","Table"],            // 02
+  ["SAYA/sideboard","Storage"],          // 03
+  ["KUKKIA/kids desk","Others"],     // 04
+  ["LOA/sofa","Others"],            // 05
+  ["ID/wallstorage","Storage"],      // 06
+  ["DUCK/diningsofa","Chair"],          // 07
+  ["SAYA/chair","Chair"],            // 08
+  ["SAYA/sofa","Others"],           // 09
+  ["SAYA/tvboard","Storage"],          // 10
+  ["UD/sideboard","Storage"],      // 11
+  ["SHELNA/kitchenboard","Storage"],    // 12
+  ["ALTINA/kitchenboard","Storage"],  // 13
+  ["BOGGY/chair","Chair"]          // 14
 ].forEach((w,i)=>works[i]=w);
 
 const $=id=>document.getElementById(id);
